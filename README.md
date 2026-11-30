@@ -14,8 +14,8 @@ I care about clean code and the small details. I'd rather ship something that ac
 
 The contact form uses EmailJS, loaded locally from `vendor/emailjs.min.js`.
 
-1. Create a free [EmailJS](https://www.emailjs.com/) account and connect your email service.
-2. Create an email template using the variables `{{name}}`, `{{email}}`, `{{topic}}`, `{{message}}` and `{{subject}}`.
-3. Open `app.js` and replace the placeholders in `EMAILJS_CONFIG` with your public key, service ID and template ID.
+1. Connect an email service in [EmailJS](https://www.emailjs.com/).
+2. Create a template using the variables `{{name}}`, `{{email}}`, `{{topic}}` and `{{message}}`, with Reply-To set to `{{email}}`.
+3. Put the account's public key, service ID and template ID into `EMAILJS_CONFIG` at the top of `app.js`.
 
-Until those values are set, the form shows a short message instead of pretending to send.
+The public key is safe to expose in client-side code. The free plan allows 200 requests per month; once that runs out, sends are dropped until the quota resets.

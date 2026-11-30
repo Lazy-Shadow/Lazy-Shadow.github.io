@@ -3,9 +3,9 @@ const THREE = globalThis.THREE;
 // ── EmailJS ──
 
 const EMAILJS_CONFIG = {
-  publicKey: 'YOUR_PUBLIC_KEY',
-  serviceId: 'YOUR_SERVICE_ID',
-  templateId: 'YOUR_TEMPLATE_ID'
+  publicKey: 'mm472TKTy_BP9bIXH',
+  serviceId: 'service_bbfhkx7',
+  templateId: 'template_4mma65c'
 };
 
 const hasEmailJsConfig = () =>
