@@ -1,5 +1,22 @@
 const THREE = globalThis.THREE;
 
+// ── EmailJS ──
+
+const EMAILJS_CONFIG = {
+  publicKey: 'YOUR_PUBLIC_KEY',
+  serviceId: 'YOUR_SERVICE_ID',
+  templateId: 'YOUR_TEMPLATE_ID'
+};
+
+const hasEmailJsConfig = () =>
+  Boolean(
+    window.emailjs &&
+      EMAILJS_CONFIG.publicKey &&
+      EMAILJS_CONFIG.serviceId &&
+      EMAILJS_CONFIG.templateId &&
+      !Object.values(EMAILJS_CONFIG).some((value) => value.startsWith('YOUR_'))
+  );
+
 // ── Preferences ──
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -604,6 +621,10 @@ function initContactForm() {
 
   const originalLabel = submit?.innerHTML;
 
+  if (hasEmailJsConfig()) {
+    window.emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
+  }
+
   const openModal = () => {
     form.reset();
     document.body.classList.add('modal-open');
@@ -620,7 +641,11 @@ function initContactForm() {
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!form.action) return;
+
+    if (!hasEmailJsConfig()) {
+      showToast('Email form is not set up yet — please email me directly.');
+      return;
+    }
 
     if (submit) {
       submit.disabled = true;
@@ -628,12 +653,12 @@ function initContactForm() {
     }
 
     try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' }
-      });
-      if (!response.ok) throw new Error('Form submission failed');
+      const response = await window.emailjs.sendForm(
+        EMAILJS_CONFIG.serviceId,
+        EMAILJS_CONFIG.templateId,
+        form
+      );
+      if (response.status !== 200) throw new Error('EmailJS submission failed');
       openModal();
     } catch {
       showToast("Couldn't send right now — email me directly.");
