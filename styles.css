@@ -1735,6 +1735,14 @@ button {
   cursor: wait;
 }
 
+.field-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .contact__links {
   display: flex;
   flex-wrap: wrap;
@@ -1887,6 +1895,18 @@ body.modal-open {
 .contact-modal .button {
   min-width: 9rem;
   margin-top: 1.5rem;
+}
+
+.contact-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.contact-modal__actions .button {
+  margin-top: 0;
 }
 
 .case-modal__kicker {

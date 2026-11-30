@@ -431,6 +431,10 @@
         </div>
 
         <form class="contact__form reveal" id="contact-form">
+          <div class="field-trap" aria-hidden="true">
+            <label for="contact-website">Website</label>
+            <input id="contact-website" type="text" name="website" tabindex="-1" autocomplete="off">
+          </div>
           <p class="contact__form-kicker">Tell me what you're working on</p>
           <div class="contact__form-row">
             <label class="field">
@@ -496,6 +500,19 @@
       <h2 id="contact-modal-title">I'll be with you as soon as I can.</h2>
       <p class="case-modal__summary">Thanks for reaching out. I'll read your message and get back to you when I can.</p>
       <button class="button button--primary" id="contact-modal-okay" type="button">Okay <span aria-hidden="true">↗</span></button>
+    </div>
+  </dialog>
+
+  <dialog class="case-modal contact-modal" id="contact-fallback" aria-labelledby="contact-fallback-title">
+    <div class="case-modal__panel">
+      <button class="case-modal__close" id="contact-fallback-close" type="button" aria-label="Close message">×</button>
+      <p class="case-modal__kicker">Email service unavailable</p>
+      <h2 id="contact-fallback-title">Send it from your mail app instead.</h2>
+      <p class="case-modal__summary" id="contact-fallback-note">Your message is ready. Open it in your email app, or copy it and send it to <a href="mailto:eidanramos1217@gmail.com">eidanramos1217@gmail.com</a>.</p>
+      <div class="contact-modal__actions">
+        <a class="button button--primary" id="contact-fallback-open" href="mailto:eidanramos1217@gmail.com">Open email app <span aria-hidden="true">↗</span></a>
+        <button class="button button--ghost" id="contact-fallback-copy" type="button">Copy message</button>
+      </div>
     </div>
   </dialog>
 

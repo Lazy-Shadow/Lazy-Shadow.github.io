@@ -619,33 +619,80 @@ function initContactForm() {
   const submit = form?.querySelector('button[type="submit"]');
   if (!form || !dialog || !close || !okay) return;
 
+  const fallback = document.getElementById('contact-fallback');
+  const fallbackClose = document.getElementById('contact-fallback-close');
+  const fallbackOpen = document.getElementById('contact-fallback-open');
+  const fallbackCopy = document.getElementById('contact-fallback-copy');
+  const fallbackNote = document.getElementById('contact-fallback-note');
+  const trap = form.querySelector('[name="website"]');
+  const copyLabel = fallbackCopy?.textContent;
+  const email = 'eidanramos1217@gmail.com';
   const originalLabel = submit?.innerHTML;
 
+  let fallbackText = '';
+
   if (hasEmailJsConfig()) {
-    window.emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
+    window.emailjs.init({
+      publicKey: EMAILJS_CONFIG.publicKey,
+      limitRate: { id: 'contact-form', throttle: 60000 }
+    });
   }
+
+  const openDialog = (el, focusTarget) => {
+    document.body.classList.add('modal-open');
+    if (typeof el.showModal === 'function') el.showModal();
+    else el.setAttribute('open', '');
+    focusTarget?.focus();
+  };
+
+  const closeDialog = (el) => {
+    if (el.open && typeof el.close === 'function') el.close();
+    else el.removeAttribute('open');
+    document.body.classList.remove('modal-open');
+  };
 
   const openModal = () => {
     form.reset();
-    document.body.classList.add('modal-open');
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else dialog.setAttribute('open', '');
-    close.focus();
+    openDialog(dialog, close);
   };
 
-  const closeModal = () => {
-    if (dialog.open && typeof dialog.close === 'function') dialog.close();
-    else dialog.removeAttribute('open');
-    document.body.classList.remove('modal-open');
+  const showFallback = (values, kind) => {
+    const subject = `New inquiry — ${values.topic}`;
+    const body = `${values.message}\n\n— ${values.name}\n${values.email}`;
+    fallbackText = `${subject}\n\n${body}`;
+
+    if (fallbackOpen) fallbackOpen.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (fallbackCopy) fallbackCopy.textContent = copyLabel;
+    if (fallbackNote) {
+      if (kind === 'rate') {
+        fallbackNote.textContent = 'One message just went through from this browser. Send this one from your mail app, or copy it and email me directly.';
+      } else if (kind === 'limit') {
+        fallbackNote.textContent = 'The email service is out of sends for now. Your message is ready — open it in your mail app, or copy it and email me directly.';
+      } else {
+        fallbackNote.textContent = 'The form could not send your message. Your message is ready — open it in your mail app, or copy it and email me directly.';
+      }
+    }
+
+    if (fallback) openDialog(fallback, fallbackOpen ?? fallbackClose);
+    else showToast("Couldn't send right now — email me directly.");
   };
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
+    if (trap && trap.value.trim()) return;
+
     if (!hasEmailJsConfig()) {
       showToast('Email form is not set up yet — please email me directly.');
       return;
     }
+
+    const values = {
+      name: form.elements.name.value.trim(),
+      email: form.elements.email.value.trim(),
+      topic: form.elements.topic.value.trim(),
+      message: form.elements.message.value.trim()
+    };
 
     if (submit) {
       submit.disabled = true;
@@ -658,10 +705,15 @@ function initContactForm() {
         EMAILJS_CONFIG.templateId,
         form
       );
-      if (response.status !== 200) throw new Error('EmailJS submission failed');
+      if (response.status !== 200) throw response;
       openModal();
-    } catch {
-      showToast("Couldn't send right now — email me directly.");
+    } catch (error) {
+      const status = error?.status;
+      const text = String(error?.text || error?.message || '');
+      const kind = status === 429 || /throttle|too many/i.test(text)
+        ? 'rate'
+        : /limit|quota/i.test(text) ? 'limit' : 'error';
+      showFallback(values, kind);
     } finally {
       if (submit) {
         submit.disabled = false;
@@ -670,12 +722,32 @@ function initContactForm() {
     }
   });
 
-  close.addEventListener('click', closeModal);
-  okay.addEventListener('click', closeModal);
+  close.addEventListener('click', () => closeDialog(dialog));
+  okay.addEventListener('click', () => closeDialog(dialog));
   dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) closeModal();
+    if (event.target === dialog) closeDialog(dialog);
   });
   dialog.addEventListener('close', () => document.body.classList.remove('modal-open'));
+
+  if (fallback) {
+    fallbackClose?.addEventListener('click', () => closeDialog(fallback));
+    fallback.addEventListener('click', (event) => {
+      if (event.target === fallback) closeDialog(fallback);
+    });
+    fallback.addEventListener('close', () => document.body.classList.remove('modal-open'));
+  }
+
+  fallbackCopy?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(fallbackText);
+      fallbackCopy.textContent = 'Copied';
+      setTimeout(() => {
+        fallbackCopy.textContent = copyLabel;
+      }, 2000);
+    } catch {
+      showToast('Copy failed — please select the text and copy it.');
+    }
+  });
 }
 
 function initPhone() {

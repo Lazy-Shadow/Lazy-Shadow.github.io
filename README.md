@@ -19,3 +19,9 @@ The contact form uses EmailJS, loaded locally from `vendor/emailjs.min.js`.
 3. Put the account's public key, service ID and template ID into `EMAILJS_CONFIG` at the top of `app.js`.
 
 The public key is safe to expose in client-side code. The free plan allows 200 requests per month; once that runs out, sends are dropped until the quota resets.
+
+Protection and fallback:
+
+- A hidden `website` field catches bots — submissions that fill it are ignored.
+- `emailjs.init()` throttles one send per minute per browser, so a refresh-spammer can't drain the monthly quota.
+- If a send fails, is throttled, or EmailJS is out of requests, a dialog offers the same message as a prefilled `mailto:` link plus a copy button. That path has no quota and always works.
