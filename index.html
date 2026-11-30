@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080b">
+  <meta name="description" content="Eidan Poul E. Ramos — full-stack developer, UI/UX designer, mobile app and Discord bot builder from Baggao, Cagayan. Co-founder of blankcoph.solutions.">
+  <title>Eidan Poul E. Ramos — Full-stack, UI/UX &amp; App Developer</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('portfolio-theme');
+        const theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#e9e7df' : '#08080b';
+      } catch (error) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="#home" aria-label="Eidan Poul E. Ramos, home">
+        <span class="brand__mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="brand__name">EP<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Work</a>
+        <a href="#mobile">Mobile</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="button button--small header__cta" href="#contact-form">Let's talk <span aria-hidden="true">↗</span></a>
+        <button class="icon-button mode-toggle" id="mode-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+          <span aria-hidden="true">☀</span>
+        </button>
+        <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Change accent colour, current: Lime">
+          <span class="theme-toggle__swatch" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero__aurora" aria-hidden="true"></div>
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="node-labels" id="node-labels" aria-hidden="true"></div>
+      <div class="hero__veil" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow reveal"><span class="status-dot" aria-hidden="true"></span> Open to projects &amp; collaborations · 2026</p>
+          <h1 class="hero__title reveal">
+            I build products<br>
+            that work <em>everywhere.</em>
+          </h1>
+          <p class="hero__lede reveal">
+            Full-stack developer, UI/UX thinker and app builder from Baggao, Cagayan. I turn rough ideas into clean web platforms, mobile apps and Discord bots — from first sketch to shipped.
+          </p>
+          <div class="hero__actions reveal">
+            <a class="button button--primary" href="#work">See the work <span aria-hidden="true">→</span></a>
+            <a class="button button--ghost" href="#contact-form">Start a project <span aria-hidden="true">↗</span></a>
+          </div>
+          <dl class="hero__facts reveal">
+            <div><dt>Based in</dt><dd>Barsat East, Baggao</dd></div>
+            <div><dt>Studying</dt><dd>BS IT · 2024–2028</dd></div>
+            <div><dt>Focus</dt><dd>Web · Apps · UI/UX · Bots</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="hero__meta" aria-hidden="true">
+        <span class="hero__meta-line"></span>
+        <span>Drag to orbit · click a node to filter work</span>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow eyebrow--muted">01 / About</p>
+          <h2 class="section-title">One builder,<br>the whole product.</h2>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__copy reveal">
+            <p class="lead">I'm Eidan Poul E. Ramos — Co-Founder and Chief Technology Officer at <strong class="inline-emphasis">BlankCO PH Solutions</strong>, a student-led digital solutions team based in Barsat East, Baggao, Cagayan. I'm pursuing a Bachelor of Science in Information Technology at Saint Joseph's College of Baggao (2024–2028).</p>
+            <p>I like owning the whole path: shaping the interface, wiring the API, designing the data model and making the final experience feel effortless. As co-founder and CTO of BlankCO PH Solutions, I work right where design meets engineering — turning rough ideas into tools people actually use.</p>
+            <p>My craft spans full-stack web and mobile development — React, TypeScript, JavaScript, Java, Flutter, Node.js, Express.js, PHP and database management — with Discord bots on the side. My rule is simple: “If the code works, don't touch it.” I care about clean code, thoughtful details and shipping things that work beyond the tutorial.</p>
+            <a class="text-link" href="#contact">Let's build something together <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="about__side reveal">
+            <figure class="portrait">
+              <img src="assets/images/profile.png" alt="Portrait of Eidan Poul E. Ramos" width="349" height="716" loading="lazy">
+              <figcaption>Eidan Poul E. Ramos · Baggao, Cagayan</figcaption>
+            </figure>
+            <div class="stats" aria-label="At a glance">
+              <div class="stat">
+                <span class="stat__icon" aria-hidden="true">◈</span>
+                <span class="stat__value">04<span>+</span></span>
+                <span class="stat__label">Craft areas shipped</span>
+                <span class="stat__detail">Web · UI/UX · Apps · Bots</span>
+              </div>
+              <div class="stat">
+                <span class="stat__icon" aria-hidden="true">◎</span>
+                <span class="stat__value">BS<span> IT</span></span>
+                <span class="stat__label">Expected 2028</span>
+                <span class="stat__detail">Saint Joseph's College of Baggao</span>
+              </div>
+              <div class="stat">
+                <span class="stat__icon" aria-hidden="true">▲</span>
+                <span class="stat__value">CTO</span>
+                <span class="stat__label">Co-founder</span>
+                <span class="stat__detail">BlankCO PH Solutions</span>
+              </div>
+              <div class="stat">
+                <span class="stat__icon" aria-hidden="true">⌖</span>
+                <span class="stat__value">EP</span>
+                <span class="stat__label">Home base</span>
+                <span class="stat__detail">Barsat East, Baggao, Cagayan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow eyebrow--muted">02 / Toolkit</p>
+            <h2 class="section-title">The tools I reach for.</h2>
+          </div>
+          <p class="section-note">A practical stack across design, web, mobile and automation.</p>
+        </div>
+
+        <div class="skill-grid">
+          <article class="skill-card reveal" data-tilt>
+            <div class="skill-card__top"><span class="skill-card__num">01</span><span class="skill-card__icon" aria-hidden="true">⌘</span></div>
+            <h3>Web &amp; Full-stack</h3>
+            <p>Interfaces, APIs and data models that belong to the same well-made product.</p>
+            <ul class="tags tags--full">
+              <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>TypeScript</li>
+              <li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>Node.js</li>
+              <li>Express</li><li>PHP</li><li>PostgreSQL</li><li>MongoDB</li><li>REST APIs</li>
+              <li>GraphQL</li><li>WebSockets</li><li>Java</li><li>Database Management</li><li>Git</li><li>Docker</li><li>Vercel</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal" data-tilt>
+            <div class="skill-card__top"><span class="skill-card__num">02</span><span class="skill-card__icon" aria-hidden="true">◐</span></div>
+            <h3>UI/UX Design</h3>
+            <p>Clear flows, thoughtful spacing and details that make an app feel obvious.</p>
+            <ul class="tags">
+              <li>Figma</li><li>Design systems</li><li>Wireframing</li><li>Typography</li>
+              <li>Prototyping</li><li>User research</li><li>Accessibility</li><li>Design tokens</li><li>Micro-interactions</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal" data-tilt>
+            <div class="skill-card__top"><span class="skill-card__num">03</span><span class="skill-card__icon" aria-hidden="true">▯</span></div>
+            <h3>Mobile Apps</h3>
+            <p>App experiences built for thumbs, pockets and less-than-perfect connections.</p>
+            <ul class="tags">
+              <li>React Native</li><li>Expo</li><li>Flutter</li><li>Firebase</li>
+              <li>SQLite</li><li>Offline sync</li><li>Push notifications</li><li>Android</li><li>iOS</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal" data-tilt>
+            <div class="skill-card__top"><span class="skill-card__num">04</span><span class="skill-card__icon" aria-hidden="true">◇</span></div>
+            <h3>Bots &amp; Automation</h3>
+            <p>Discord bots and small automations that quietly take the busywork away.</p>
+            <ul class="tags">
+              <li>Discord.js</li><li>Python</li><li>Node.js</li><li>REST APIs</li>
+              <li>Webhooks</li><li>Cron jobs</li><li>MongoDB</li><li>Docker</li><li>Git</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section work" id="work">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow eyebrow--muted">03 / Selected work</p>
+            <h2 class="section-title">Things I've shipped.</h2>
+          </div>
+          <p class="section-note">Real systems, field-tested apps and tools built for the people who use them.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filter projects">
+          <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All <span>09</span></button>
+          <button class="filter-chip" type="button" data-filter="web" aria-pressed="false">Web <span>03</span></button>
+          <button class="filter-chip" type="button" data-filter="mobile" aria-pressed="false">Mobile <span>02</span></button>
+          <button class="filter-chip" type="button" data-filter="platform" aria-pressed="false">Platform <span>04</span></button>
+          <span class="filter-count" id="filter-count" aria-live="polite">9 projects</span>
+        </div>
+
+        <div class="projects" id="projects">
+          <article class="project reveal" data-tilt data-category="web" data-project="company">
+            <div class="project__visual" aria-hidden="true">
+              <span class="project__index">01</span>
+              <span class="project__glyph">◈</span>
+              <span class="project__type">Studio</span>
+            </div>
+            <div class="project__body">
+              <div class="project__kicker">Company · 2025</div>
+              <h3>BlankCO PH Solutions</h3>
+              <p>Student-led digital solutions team I co-founded and lead as CTO in Barsat East, Baggao — built mostly with JavaScript, TypeScript, PLpgSQL, HTML and CSS.</p>
+              <ul class="tags"><li>JavaScript</li><li>TypeScript</li><li>PLpgSQL</li><li>HTML</li><li>CSS</li></ul>
+            </div>
+            <div class="project__result">
+              <strong>CTO</strong><span>Co-founder &amp; CTO</span>
+              <button class="project__open" type="button" data-project="company">Case study + proof <span aria-hidden="true">↗</span></button>
+              <a class="project__visit" href="https://www.blankcoph.solutions/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tilt data-category="mobile" data-project="attendance">
+            <div class="project__visual" aria-hidden="true">
+              <span class="project__index">02</span>
+              <span class="project__glyph">▣</span>
+              <span class="project__type">Mobile</span>
+            </div>
+            <div class="project__body">
+              <div class="project__kicker">Mobile app · 2026</div>
+              <h3>Attendance Checker</h3>
+              <p>A Flutter mobile check-in tool for recording attendance quickly and keeping the log easy to review.</p>
+              <ul class="tags"><li>Flutter</li><li>Attendance</li><li>Check-ins</li></ul>
+            </div>
+            <div class="project__result">
+              <strong>App</strong><span>attendance log</span>
+              <button class="project__open" type="button" data-project="attendance">Case study + proof <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tilt data-category="platform" data-project="srrt">
+            <div class="project__visual" aria-hidden="true">
+              <span class="project__index">03</span>
+              <span class="project__glyph">≡</span>
+              <span class="project__type">System</span>
+            </div>
+            <div class="project__body">
+              <div class="project__kicker">Laravel system · 2026</div>
+              <h3>Farmers SRRT</h3>
+              <p>Service Request &amp; Rating System for managing farmer requests, office routing, referrals and ratings.</p>
+              <ul class="tags"><li>PHP</li><li>Laravel</li><li>MySQL</li><li>Eloquent</li></ul>
+            </div>
+            <div class="project__result">
+              <strong>Full</strong><span>stack system</span>
+              <button class="project__open" type="button" data-project="srrt">Case study + proof <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tilt data-category="web" data-project="survey">
+            <div class="project__visual" aria-hidden="true">
+              <span class="project__index">04</span>
+              <span class="project__glyph">◇</span>
+              <span class="project__type">Web</span>
+            </div>
+            <div class="project__body">
+              <div class="project__kicker">Web platform · 2025</div>
+              <h3>Survey Profiling Tool</h3>
+              <p>Family profiling surveys for the Archdiocese of Tuguegarao, with multi-step intake and parish-scoped access.</p>
+              <ul class="tags"><li>Node.js</li><li>Express</li><li>EJS</li><li>Supabase</li></ul>
+            </div>
+            <div class="project__result">
+              <strong>Data</strong><span>profiling tool</span>
+              <button class="project__open" type="button" data-project="survey">Case study + proof <span aria-hidden="true">↗</span></button>
+              <a class="project__visit" href="https://survey-profiling-tool.vercel.app/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tilt data-category="mobile" data-project="location">
+            <div class="project__visual" aria-hidden="true">
+              <span class="project__index">05</span>
+              <span class="project__glyph">◎</span>
+              <span class="project__type">Mobile</span>
+            </div>
+            <div class="project__body">
+              <div class="project__kicker">Location app · 2025</div>
+              <h3>LocMate</h3>
+              <p>A Flutter mobile app for sharing live location with the people you choose, built around simple, permission-based check-ins.</p>
+              <ul class="tags"><li>Flutter</li><li>Maps</li><li>Realtime</li></ul>
+            </div>
+            <div class="project__result">
+              <strong>Live</strong><span>location sharing</span>
+              <button class="project__open" type="button" data-project="location">Case study + proof <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tilt data-category="platform" data-project="jarvis">
+            <div class="project__visual" aria-hidden="true">
+              <span class="project__index">06</span>
+              <span class="project__glyph">✦</span>
+              <span class="project__type">AI</span>
+            </div>
+            <div class="project__body">
+              <div class="project__kicker">AI assistant · 2026</div>
+              <h3>Jarvis</h3>
+              <p>A Jarvis-style AI assistant made with Python. It talks back and does what I tell it — open the browser, delete a file, write code and more.</p>
+              <ul class="tags"><li>Python</li><li>AI</li><li>Voice</li><li>Computer access</li></ul>
+            </div>
+            <div class="project__result">
+              <strong>AI</strong><span>Python assistant</span>
+              <button class="project__open" type="button" data-project="jarvis">Case study + proof <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tilt data-category="web" data-project="univere">
+            <div class="project__visual" aria-hidden="true">
+              <span class="project__index">07</span>
+              <span class="project__glyph">◉</span>
+              <span class="project__type">Web</span>
+            </div>
+            <div class="project__body">
+              <div class="project__kicker">School project · Grade 12</div>
+              <h3>Universe</h3>
+              <p>A Grade 12 solar system project with ultra-realistic planets, every planet listed and its details — built with HTML, CSS and JavaScript.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            </div>
+            <div class="project__result">
+              <strong>12</strong><span>grade project</span>
+              <button class="project__open" type="button" data-project="univere">Case study + proof <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tilt data-category="platform" data-project="hms">
+            <div class="project__visual" aria-hidden="true">
+              <span class="project__index">08</span>
+              <span class="project__glyph">▤</span>
+              <span class="project__type">System</span>
+            </div>
+            <div class="project__body">
+              <div class="project__kicker">Hotel system · 2026</div>
+              <h3>Cozy Hub</h3>
+              <p>A cozy browser-based hub for rooms, guests and bookings, built with plain HTML, CSS and JavaScript.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            </div>
+            <div class="project__result">
+              <strong>Hub</strong><span>hotel manager</span>
+              <button class="project__open" type="button" data-project="hms">Case study + proof <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tilt data-category="platform" data-project="clawmachine">
+            <div class="project__visual" aria-hidden="true">
+              <span class="project__index">09</span>
+              <span class="project__glyph">⚙</span>
+              <span class="project__type">Build</span>
+            </div>
+            <div class="project__body">
+              <div class="project__kicker">Personal project · 2026</div>
+              <h3>Claw Machine</h3>
+              <p>A cute and cozy claw machine game built with HTML, CSS and JavaScript — soft visuals, simple controls and that little thrill when the claw finally grabs something.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            </div>
+            <div class="project__result">
+              <strong>Play</strong><span>cozy browser game</span>
+              <button class="project__open" type="button" data-project="clawmachine">Case study + proof <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section mobile" id="mobile">
+      <div class="container mobile__grid">
+        <div class="mobile__copy reveal">
+          <p class="eyebrow eyebrow--muted">04 / Mobile craft</p>
+          <h2 class="section-title">Mobile isn't a resized website.</h2>
+          <p class="lead">It's a different set of constraints — pockets, thumbs, spotty signal and app stores. I build for those realities from day one.</p>
+          <ul class="feature-list">
+            <li><span aria-hidden="true">01</span><div><h3>Offline by design</h3><p>Local-first data, honest sync and clear states when the network disappears.</p></div></li>
+            <li><span aria-hidden="true">02</span><div><h3>Native where it counts</h3><p>Gestures, haptics, safe areas and platform conventions that feel familiar.</p></div></li>
+            <li><span aria-hidden="true">03</span><div><h3>One codebase, real care</h3><p>Shared code and shared APIs where it helps — native details where it matters.</p></div></li>
+          </ul>
+        </div>
+
+        <div class="mobile__visual reveal" data-tilt aria-label="Interactive mockup of a mobile habit-tracking app">
+          <div class="phone">
+            <div class="phone__notch" aria-hidden="true"></div>
+            <div class="phone__screen">
+              <div class="phone__status"><span>9:41</span><span aria-hidden="true">▮▮▮ ⌁</span></div>
+              <div class="phone__head"><span class="phone__greeting">Good morning, Eidan</span><strong>Your habits</strong></div>
+              <div class="phone__ring" aria-hidden="true"><span><b id="habit-count">2</b><span>/3</span></span><small>habits today</small></div>
+              <div class="phone__bars" aria-hidden="true"><i style="--h:42%"></i><i style="--h:68%"></i><i style="--h:55%"></i><i class="is-on" style="--h:86%"></i><i class="is-on" style="--h:72%"></i><i style="--h:30%"></i><i style="--h:18%"></i></div>
+              <ul class="phone__list">
+                <li><button class="habit" type="button" aria-pressed="true"><span class="phone__check is-done" aria-hidden="true">✓</span> Morning stretch <em>07:00</em></button></li>
+                <li><button class="habit" type="button" aria-pressed="true"><span class="phone__check is-done" aria-hidden="true">✓</span> Read 20 pages <em>12:30</em></button></li>
+                <li><button class="habit" type="button" aria-pressed="false"><span class="phone__check" aria-hidden="true"></span> Evening walk <em>18:00</em></button></li>
+              </ul>
+              <div class="phone__nav" aria-hidden="true"><span class="is-active">◉</span><span>▤</span><span>◷</span><span>◯</span></div>
+            </div>
+          </div>
+          <span class="mobile__caption">Pulse · tap a habit to try it</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact__inner">
+        <div class="contact__glow" aria-hidden="true"></div>
+        <p class="eyebrow eyebrow--muted reveal">05 / Contact</p>
+        <h2 class="contact__title reveal">Let's build something<br><em>worth shipping.</em></h2>
+        <p class="contact__lede reveal">Have a product in mind, a club that needs a bot, or an interface that needs a second pair of eyes? My inbox is open.</p>
+
+        <div class="contact__actions reveal">
+          <a class="button button--primary" href="mailto:eidanramos1217@gmail.com">eidanramos1217@gmail.com <span aria-hidden="true">↗</span></a>
+          <a class="button button--ghost" href="tel:+639277008827">+63 927 700 8827 <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <form class="contact__form reveal" id="contact-form" action="https://formsubmit.co/eidanramos1217@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="Portfolio message">
+          <p class="contact__form-kicker">Tell me what you're working on</p>
+          <div class="contact__form-row">
+            <label class="field">
+              <span>Name</span>
+              <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            </label>
+          </div>
+          <label class="field">
+            <span>What do you need help with?</span>
+            <input type="text" name="topic" placeholder="Website, mobile app, Discord bot, UI/UX..." required>
+          </label>
+          <label class="field">
+            <span>How can I help?</span>
+            <textarea name="message" rows="5" placeholder="Tell me what you're building, what you need, and any timeline you have." required></textarea>
+          </label>
+          <div class="contact__form-footer">
+            <p>I'll read every message and get back to you as soon as I can.</p>
+            <button class="button button--primary" type="submit">Send message <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+
+        <div class="contact__links reveal">
+          <a href="https://github.com/Lazy-Shadow" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" data-tooltip="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/eidan-poul-ramos-b072333a6" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" data-tooltip="LinkedIn">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+          </a>
+          <a href="https://www.blankcoph.solutions/" target="_blank" rel="noopener noreferrer" aria-label="BlankCO PH Solutions website" data-tooltip="BlankCO PH Solutions">
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="10" fill="#0a0a0a"/><text x="24" y="32" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#fafafa">B</text></svg>
+          </a>
+          <a href="https://www.facebook.com/dan.ramos.507098#" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile" data-tooltip="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <span>© <span id="year">2026</span> Eidan Poul E. Ramos</span>
+      <span class="footer__note">Built in Baggao, shipped everywhere.</span>
+      <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <dialog class="case-modal" id="case-modal" aria-labelledby="case-title">
+    <div class="case-modal__panel">
+      <button class="case-modal__close" id="case-close" type="button" aria-label="Close case study">×</button>
+      <div id="case-content"></div>
+    </div>
+  </dialog>
+
+  <dialog class="case-modal contact-modal" id="contact-modal" aria-labelledby="contact-modal-title">
+    <div class="case-modal__panel">
+      <button class="case-modal__close" id="contact-modal-close" type="button" aria-label="Close message">×</button>
+      <p class="case-modal__kicker">Thanks for reaching out</p>
+      <h2 id="contact-modal-title">I'll be with you as soon as I can.</h2>
+      <p class="case-modal__summary">Thanks for reaching out. I'll read your message and get back to you when I can.</p>
+      <button class="button button--primary" id="contact-modal-okay" type="button">Okay <span aria-hidden="true">↗</span></button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="vendor/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
