@@ -17,6 +17,25 @@ const hasEmailJsConfig = () =>
       !Object.values(EMAILJS_CONFIG).some((value) => value.startsWith('YOUR_'))
   );
 
+// EmailJS v4 replaces its internal storage provider with whatever init() passes,
+// so the throttle only works when a provider is supplied here.
+const emailjsStorage = {
+  get: (key) => {
+    try {
+      return Promise.resolve(window.localStorage.getItem(key));
+    } catch {
+      return Promise.resolve(null);
+    }
+  },
+  set: (key, value) => {
+    try {
+      return Promise.resolve(window.localStorage.setItem(key, value));
+    } catch {
+      return Promise.resolve();
+    }
+  }
+};
+
 // ── Preferences ──
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -634,7 +653,8 @@ function initContactForm() {
   if (hasEmailJsConfig()) {
     window.emailjs.init({
       publicKey: EMAILJS_CONFIG.publicKey,
-      limitRate: { id: 'contact-form', throttle: 60000 }
+      limitRate: { id: 'contact-form', throttle: 60000 },
+      storageProvider: emailjsStorage
     });
   }
 
